@@ -245,7 +245,7 @@ FillPanelConfiguration(_Out_ QDI_Panel_AttrType* Attr, _In_ const SDP_PANEL_INFO
         return STATUS_INVALID_PARAMETER;
     }
 
-    QDI_Panel_DSIAttrType* dsi = &Attr->uAttrs.sDsi;
+    /*QDI_Panel_DSIAttrType* dsi = &Attr->uAttrs.sDsi;
     SDP_CALIBRATION_BUFFER* calibration = (SDP_CALIBRATION_BUFFER*)Panel->Calibration;
 
     Attr->ePhysConnect = Info->PhysConnect;
@@ -281,12 +281,12 @@ FillPanelConfiguration(_Out_ QDI_Panel_AttrType* Attr, _In_ const SDP_PANEL_INFO
     dsi->eClockHSForceRequest = (QDI_DSI_ClockLaneType)Info->ClockHsForceRequest;
     dsi->bPhyDCDCMode = Info->PhyDcdcMode;
     dsi->bLP11AtInit = Info->LP11AtInit;
-    Attr->sDSCConfig.uDSCProfileID = Info->DscProfileId;
+    Attr->sDSCConfig.uDSCProfileID = Info->DscProfileId;*/
 
     if (Info->IsVideoMode == 0)
     {
         // Command mode panel: no video timing, DSC and tearing effect setup instead.
-        Attr->sActiveTiming.iHsyncPulseWidthDclk = 0;
+        /*Attr->sActiveTiming.iHsyncPulseWidthDclk = 0;
         Attr->sActiveTiming.iHsyncBackPorchDclk = 0;
         Attr->sActiveTiming.iHsyncFrontPorchDclk = 0;
         Attr->sActiveTiming.iHsyncSkewDclk = 0;
@@ -304,7 +304,7 @@ FillPanelConfiguration(_Out_ QDI_Panel_AttrType* Attr, _In_ const SDP_PANEL_INFO
         Attr->sDSCConfig.uDSCMinorVersion = Info->DscMinorVersion;
         Attr->sDSCConfig.uDSCSliceHeight = Info->DscSliceHeight;
         Attr->sDSCConfig.uDSCSliceWidth = Info->DscSliceWidth;
-        Attr->sDSCConfig.uDSCScrVersion = Info->DscScrVersion;
+        Attr->sDSCConfig.uDSCScrVersion = Info->DscScrVersion;*/
 
 		// The LG / SiliconWorks panels on Surface Duo (1st Gen) will be already turned
 		// on and functional when Windows is booting up. Unfortunately, these displays
@@ -318,7 +318,7 @@ FillPanelConfiguration(_Out_ QDI_Panel_AttrType* Attr, _In_ const SDP_PANEL_INFO
 		// transition in the OS.
 		Attr->sDSCConfig.uDSCCompressionRatio = 3;
 
-        dsi->bSwapInterface = 0;
+        /*dsi->bSwapInterface = 0;
         dsi->bUsingTrigger = 0;
         dsi->sTE.bTECheckEnable = 0;
         dsi->sTE.bDedicatedTEPin = Info->DedicatedTePin;
@@ -335,10 +335,10 @@ FillPanelConfiguration(_Out_ QDI_Panel_AttrType* Attr, _In_ const SDP_PANEL_INFO
         dsi->bLowPowerModeInHBP = 0;
         dsi->bLowPowerModeInHSA = 0;
         dsi->bLowPowerModeInBLLPEOF = 0;
-        dsi->bLowPowerModeInBLLP = 0;
+        dsi->bLowPowerModeInBLLP = 0;*/
     }
 
-    Attr->ePowerSavingOverride = (QDI_Panel_PowerSavingOverrideType)Info->PowerSavingOverride;
+    /*Attr->ePowerSavingOverride = (QDI_Panel_PowerSavingOverrideType)Info->PowerSavingOverride;
     dsi->bEnterULPSPowerDown = Info->EnterUlps;
     dsi->uFlags = (QDI_Panel_DSI_FlagsType)Info->DsiFlags;
 
@@ -371,7 +371,7 @@ FillPanelConfiguration(_Out_ QDI_Panel_AttrType* Attr, _In_ const SDP_PANEL_INFO
     {
         Attr->sALEnhancement.sADConfig.bEnabled = calibration->AlRequest.Enable;
         Attr->sALEnhancement.sADConfig.uMaxIterations = calibration->AlRequest.MaxIterations;
-    }
+    }*/
 
     return status;
 }
